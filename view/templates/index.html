@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Attendance System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color:#ADD8E6;
+            margin: 0;
+            padding: 0;
+            margin left: 500px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-top: 50px;
+        }
+        p {
+            color: #666;
+            text-align: center;
+        }
+        button {
+           
+                background-color: #FF0000;
+                color: #fff;
+                font-size: medium;
+                border: none;
+                border-radius: 20px;
+                padding: 10px 20px;
+                cursor: pointer;
+                display: block;
+                margin: 0 auto;
+                margin-top: 30px;
+                height: 60px;
+                width: 200px;
+}
+         
+        
+        button:hover {
+            background-color:  #00FF00;
+        }
+        img{
+            width: auto;
+            height: 500px;
+            margin-left: 160px;
+            margin-top: 20px;
+            margin-bottom: 50px
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Face Recognition Attendance System!
+    </h1>
+    <p>Click the button below to mark your attendance:</p>
+    <button id="markAttendanceBtn">Mark Your Attendance</button>
+    <img src="..\static\Facial_Recognition.jpg" alt="Attendance">
+    <script>
+        document.getElementById('markAttendanceBtn').addEventListener('click', async () => {
+            try {
+                const response = await fetch('/markattendance', { method: 'POST' });
+                const data = await response.json();
+                console.log(data);
+            } catch (error) {
+                console.error('Error marking attendance:', error);
+            }
+        });
+    </script>
+    
+</body>
+</html>
