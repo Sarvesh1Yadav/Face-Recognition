@@ -11,6 +11,5 @@ __pycache__/
 *.pyc
 
 # Ignore environment files
-.env
 view/serviceAccountKey.json
 
